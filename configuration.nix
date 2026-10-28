@@ -10,7 +10,6 @@
     ./system/games.nix
     ./system/programming.nix
     ./system/work.nix
-    ./system/docker.nix
     ./system/hyprland.nix
     ./system/packages.nix
     ./system/fonts.nix
@@ -92,8 +91,6 @@
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
-    # If you want to use JACK applications, uncomment this
-    jack.enable = true;
 
     pulse.enable = true;
     # use the example session manager (no others are packaged yet so this is enabled by default,
@@ -112,7 +109,7 @@
   users.users.makys = {
     isNormalUser = true;
     description = "makys";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" ];
   };
 
   # boot.kernel.sysctl = {

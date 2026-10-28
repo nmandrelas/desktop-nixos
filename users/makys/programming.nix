@@ -7,6 +7,5 @@
     iftop
     nethogs
     networkmanagerapplet
-    blueman
   ];
 }
