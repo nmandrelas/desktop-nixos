@@ -12,8 +12,14 @@
     thunar-archive-plugin   # right-click → extract here
     thunar-volman           # auto-mount removable devices
     stremio-linux-shell
-    (pkgs.unityhub.override {
-      extraLibs = pkgs: [ pkgs.ncurses pkgs.ncurses5 ];
+    (pkgs.symlinkJoin {
+      name = "unityhub-wrapped";
+      paths = [ (pkgs.unityhub.override { extraLibs = pkgs: [ pkgs.ncurses pkgs.ncurses5 ]; }) ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/unityhub \
+          --set LD_LIBRARY_PATH /usr/lib:/usr/lib64
+      '';
     })
     dotnet-sdk_8
     mono
