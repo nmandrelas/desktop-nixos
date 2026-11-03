@@ -9,6 +9,6 @@
     xorg.libxcb alsa-lib dbus dbus-glib gtk3 cairo pango atk 
     at-spi2-atk at-spi2-core cups expat fontconfig freetype libdrm 
     libxkbcommon mesa nspr nss systemd libnotify libuuid libGL 
-    vulkan-loader icu openssl
+    vulkan-loader icu openssl ncurses
   ];
 }
