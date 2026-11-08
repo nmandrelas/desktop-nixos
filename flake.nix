@@ -19,6 +19,7 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
+      nixpkgs-ag,
       home-manager,
       nixvim,
       ...
