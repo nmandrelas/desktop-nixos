@@ -44,7 +44,9 @@
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
-
+  boot.kernel.sysctl = {
+    "fs.inotify.max_user_watches" = 524288;
+  };
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "el_GR.UTF-8";
     LC_IDENTIFICATION = "el_GR.UTF-8";
