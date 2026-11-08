@@ -150,6 +150,11 @@
     curl
   ];
 
+  # CRITICAL: Enables Trash, mounting, and network shares
+  services.gvfs.enable = true;
+
+  # Optional: Enables thumbnail generation for images and videos
+  services.tumbler.enable = true;
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

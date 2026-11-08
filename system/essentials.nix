@@ -12,5 +12,13 @@
   environment.sessionVariables = {
     BROWSER_PASSWORD_STORE = "basic"; # hyprland + brave
   };
+  environment.systemPackages = with pkgs; [
+   nautilus
+  
+    # Optional but recommended integrations
+   nautilus-python  # Enables python extensions
+   sushi            # Quick previewer (press Space on a file)
+    file-roller      # Archive extraction
+  ];
 }
 
