@@ -11,6 +11,7 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixpkgs-ag.url = "github:nixos/nixpkgs/nixos-unstable"; #for antigravity explicitly
   };
 
   outputs =
@@ -67,7 +68,8 @@
         desktop = home-manager.lib.homeManagerConfiguration {
           extraSpecialArgs = {
             hostType = "desktop";
-              pkgs-unstable = unstablePkgs;
+            pkgs-unstable = unstablePkgs;
+            nixpkgs-ag = nixpkgs-ag;
           };
           pkgs = nixpkgs.legacyPackages.${system};
           modules = [

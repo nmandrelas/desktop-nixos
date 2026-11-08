@@ -1,6 +1,6 @@
-{ config, pkgs, pkgs-unstable, ... }: {
+{ config, pkgs, pkgs-unstable,nixpkgs-ag, ... }: {
   home.packages = with pkgs; [
-    pkgs-unstable.antigravity-ide
+    nixpkgs-ag.antigravity-ide
     yazi
     zip
     pstree
