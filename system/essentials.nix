@@ -16,5 +16,9 @@
   environment.sessionVariables = {
     BROWSER_PASSWORD_STORE = "basic"; # hyprland + brave
   };
+  programs.gpu-screen-recorder = {
+    enable = true;
+    ui.enable = true; 
+  };
 }
 

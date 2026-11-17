@@ -198,7 +198,7 @@
         "$mainMod, R, exec, $menu"
         "$mainMod, P, pseudo, # dwindle"
         "$mainMod, J, layoutmsg, togglesplit, # dwindle"
-
+        "$mainMod, F12, exec, gsr-ui" # Open the ShadowPlay-style overlay UI
         # Move focus with mainMod + arrow keys
         "$mainMod, left,  movefocus, l"
         "$mainMod, right, movefocus, r"
