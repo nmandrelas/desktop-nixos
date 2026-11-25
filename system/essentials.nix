@@ -8,8 +8,8 @@
     nautilus-python  # Enables python extensions
     sushi            # Quick previewer (press Space on a file)
     file-roller      # Archive extraction
-    gsr-ui
-    gsr-notification
+    #gsr-ui
+    #gsr-notification
   ];
   services = {
     gvfs.enable = true;          # essential for trash, network shares, mounts in Thunar
