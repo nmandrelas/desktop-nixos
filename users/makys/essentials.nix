@@ -12,6 +12,8 @@
     thunar-archive-plugin   # right-click → extract here
     thunar-volman           # auto-mount removable devices
     stremio-linux-shell
+    vlc
+    notepad-next
     (pkgs.symlinkJoin {
       name = "unityhub-wrapped";
       paths = [ (pkgs.unityhub.override { extraLibs = pkgs: [ pkgs.ncurses pkgs.ncurses5 ]; }) ];
