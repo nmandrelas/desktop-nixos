@@ -199,6 +199,7 @@
         "$mainMod, P, pseudo, # dwindle"
         "$mainMod, J, layoutmsg, togglesplit, # dwindle"
         "$mainMod, F12, exec, gsr-ui" # Open the ShadowPlay-style overlay UI
+        "$mainMod, F10, exec, pkill -SIGUSR1 -f gpu-screen-recorder && notify-send -t 2000 'GPU Screen Recorder' 'Instant replay saved'"
         # Move focus with mainMod + arrow keys
         "$mainMod, left,  movefocus, l"
         "$mainMod, right, movefocus, r"
