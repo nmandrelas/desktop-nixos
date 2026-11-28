@@ -3,18 +3,35 @@
   # $ nix search wget
   home.packages = with pkgs; [
     brave # browser #
-    gnome-tweaks
     discord
-    gnome-extension-manager # setup gnome essentials #
     spotify # music #
-    obsidian # used for note taking #
-    piper # UI for  mouse config #
     pavucontrol # Volume control#
-    nixfmt-classic # formatter for nix files#
+    nixfmt-rfc-style # formatter for nix files#
     wget
-    xfce.thunar # file manager #
-    xfce.thunar-archive-plugin   # right-click → extract here
-    xfce.thunar-volman           # auto-mount removable devices
+    thunar # file manager #
+    thunar-archive-plugin   # right-click → extract here
+    thunar-volman           # auto-mount removable devices
+    stremio-linux-shell
+    vlc
+    notepad-next
+    (pkgs.symlinkJoin {
+      name = "unityhub-wrapped";
+      paths = [ (pkgs.unityhub.override { extraLibs = pkgs: [ pkgs.ncurses pkgs.ncurses5 ]; }) ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/unityhub \
+          --set LD_LIBRARY_PATH /usr/lib:/usr/lib64
+      '';
+    })
+    dotnet-sdk_8
+    mono
+    jetbrains.rider
+    roslyn-ls
+    omnisharp-roslyn
   ];
+
+  home.sessionVariables = {
+    DOTNET_ROOT = "${pkgs.dotnet-sdk_8}";
+  };
 }
 

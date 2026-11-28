@@ -2,15 +2,18 @@
   description = "Nixos config flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
-    nixpkgs-24-11.url = "github:nixos/nixpkgs/nixos-24.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
 
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nvf.url = "github:notashelf/nvf";
     nixvim.url = "github:nix-community/nixvim";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixpkgs-ag.url = "github:nixos/nixpkgs/nixos-unstable"; #for antigravity explicitly
+    gsr-ui = {
+      url = "github:rPlakama/gsr-ui-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -20,27 +23,17 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
-      nixpkgs-24-11,
+      nixpkgs-ag,
       home-manager,
-      nvf,
       nixvim,
       ...
     }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      openldapNoCheckOverlay = final: prev: {
-        openldap = prev.openldap.overrideAttrs (_: {
-          doCheck = false;
-          checkPhase = "";
-          preCheck = "";
-          postCheck = "";
-        });
-      };
       unstablePkgs = import nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
-        overlays = [ openldapNoCheckOverlay ];
       };
     in
     {
@@ -55,16 +48,6 @@
           specialArgs = {
             hostType = "desktop";
               pkgs-unstable = unstablePkgs;
-            nixpkgs-24-11 = import nixpkgs-24-11 {
-              inherit system;
-              config.allowUnfree = true;
-              config.permittedInsecurePackages = [
-                "dotnet-runtime-7.0.20"
-                "electron-33.4.11"
-                "libxml2-2.13.8"
-                "qtwebengine-5.15.19"
-              ];
-            };
             inherit inputs system;
           };
 
@@ -76,15 +59,6 @@
           specialArgs = {
             hostType = "laptop";
               pkgs-unstable = unstablePkgs;
-            nixpkgs-24-11 = import nixpkgs-24-11 {
-              inherit system;
-              config.allowUnfree = true;
-              config.permittedInsecurePackages = [
-                "dotnet-runtime-7.0.20"
-                "electron-33.4.11"
-                "libxml2-2.13.8"
-              ];
-            };
             inherit inputs system;
           };
 
@@ -99,7 +73,8 @@
         desktop = home-manager.lib.homeManagerConfiguration {
           extraSpecialArgs = {
             hostType = "desktop";
-              pkgs-unstable = unstablePkgs;
+            pkgs-unstable = unstablePkgs;
+            nixpkgs-ag = nixpkgs-ag;
           };
           pkgs = nixpkgs.legacyPackages.${system};
           modules = [

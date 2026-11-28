@@ -23,6 +23,18 @@
     options = [ "fmask=0077" "dmask=0077" ];
   };
 
+  fileSystems."/mnt/NewM2" = {
+    device = "/dev/disk/by-uuid/DEA4AA55A4AA3047";
+    fsType = "ntfs-3g";
+    options = [ "rw" "uid=1000" "gid=100" "dmask=022" "exec" "fmask=022" "nofail" "windows_names"];
+  };
+
+  fileSystems."/mnt/OldM2" = {
+    device = "/dev/disk/by-uuid/69fb846b-8c82-42ce-8975-bcb7de754292";
+    fsType = "ext4";
+    options = [ "defaults" "nofail" ];
+  };
+
   swapDevices = [ ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

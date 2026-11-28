@@ -1,30 +1,32 @@
 { config, pkgs,lib, hostType, ... }:
 
 {
-  services.hyprpaper={
+  services.hyprpaper = {
     enable = true;
     settings = {
-      preload =
-        [ 
-          "~/.config/backgrounds/my_bgs/shaded.png"
-          "~/.config/backgrounds/my_bgs/better_shaded_landscape.jpg"
-          "~/.config/backgrounds/my_bgs/alien.jpg"
+      wallpaper =
+        lib.optionals (hostType == "desktop") [
+          {
+            monitor = "DP-3";
+            path = "${config.home.homeDirectory}/.config/backgrounds/my_bgs/alien.jpg";
+          }
+          {
+            monitor = "DP-1";
+            path = "${config.home.homeDirectory}/.config/backgrounds/my_bgs/alien.jpg";
+          }
+        ]
+        ++ lib.optionals (hostType == "laptop") [
+          {
+            monitor = "eDP-1";
+            path = "${config.home.homeDirectory}/.config/backgrounds/my_bgs/shaded.png";
+          }
         ];
-
-      wallpaper = [
-      ]
-      ++ lib.optionals (hostType == "desktop") [
-        "DP-3,~/.config/backgrounds/my_bgs/alien.jpg"
-        "DP-1,~/.config/backgrounds/my_bgs/alien.jpg"
-      ]
-      ++ lib.optionals (hostType == "laptop") [
-        "eDP-1,~/.config/backgrounds/my_bgs/shaded.png"
-      ];
     };
   };
   wayland.windowManager.hyprland = {
     enable = true;
     xwayland.enable = true;
+    configType = "hyprlang";
 
     settings = {
       "$mainMod" = "SUPER";
@@ -57,12 +59,11 @@
         nvidia_anti_flicker = 0;
       };
 
-      misc = { vfr = 0; };
-
       debug = {
         disable_logs = false;
         enable_stdout_logs = true;
         damage_tracking = 0;
+        vfr = 0;
       };
 
       input = {
@@ -93,7 +94,7 @@
       decoration = {
         rounding = 10;
         active_opacity = 1.0;
-        inactive_opacity = 0.95;
+        inactive_opacity = 1.0;
 
         blur = {
           enabled = true;
@@ -165,8 +166,6 @@
       };
 
       dwindle = {
-        pseudotile =
-          true; # master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
         preserve_split = true; # you probably want this
       };
 
@@ -177,17 +176,17 @@
         disable_hyprland_logo = false;
       };
 
-      windowrule = [ "tile, class:^(kitty)$" ];
-      windowrulev2 = [
-        "suppressevent maximize, class:.*"
-        "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
+      windowrule = [
+        "tile 1, match:class ^(kitty)$"
+        "suppress_event maximize, match:class .*"
+        "no_focus 1, match:class ^$, match:title ^$, match:xwayland 1, match:float 1, match:fullscreen 0, match:pin 0"
       ];
 
       exec-once = [
-        "hyprpaper"
         "waybar & swaync"
         "hyprctl setcursor nordzy-latte-green 24"
         "ratbagctl hooting-chinchilla dpi set 8000"
+        "gsr-ui launch-hide"
       ];
 
       bind = [
@@ -199,8 +198,8 @@
         "$mainMod, V, togglefloating,"
         "$mainMod, R, exec, $menu"
         "$mainMod, P, pseudo, # dwindle"
-        "$mainMod, J, togglesplit, # dwindle"
-
+        "$mainMod, J, layoutmsg, togglesplit, # dwindle"
+        "$mainMod, F12, exec, gsr-ui" # Open the ShadowPlay-style overlay UI
         # Move focus with mainMod + arrow keys
         "$mainMod, left,  movefocus, l"
         "$mainMod, right, movefocus, r"

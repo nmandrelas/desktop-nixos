@@ -22,3 +22,5 @@ nmcli device wifi connect "name" password "passwd"
 hyprctl hyprpaper preload "~/.config/backgrounds/my_bgs/alien.jpg"
 hyprctl hyprpaper wallpaper "DP-3,~/.config/backgrounds/my_bgs/alien.jpg"
 hyprctl hyprpaper wallpaper "DP-1,~/.config/backgrounds/my_bgs/alien.jpg"
+
+~/.nix-profile/bin/unityhub

@@ -10,7 +10,6 @@
     ./system/games.nix
     ./system/programming.nix
     ./system/work.nix
-    ./system/docker.nix
     ./system/hyprland.nix
     ./system/packages.nix
     ./system/fonts.nix
@@ -27,8 +26,9 @@
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
-
+  services.gnome.gnome-keyring.enable = true;
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -44,7 +44,9 @@
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
-
+  boot.kernel.sysctl = {
+    "fs.inotify.max_user_watches" = 524288;
+  };
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "el_GR.UTF-8";
     LC_IDENTIFICATION = "el_GR.UTF-8";
@@ -71,7 +73,6 @@
     };
   };
   services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
   
   services.displayManager.autoLogin = {
     # Enable automatic login for the user.
@@ -92,8 +93,6 @@
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
-    # If you want to use JACK applications, uncomment this
-    jack.enable = true;
 
     pulse.enable = true;
     # use the example session manager (no others are packaged yet so this is enabled by default,
@@ -112,7 +111,7 @@
   users.users.makys = {
     isNormalUser = true;
     description = "makys";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" ];
   };
 
   # boot.kernel.sysctl = {
@@ -153,6 +152,11 @@
     curl
   ];
 
+  # CRITICAL: Enables Trash, mounting, and network shares
+  services.gvfs.enable = true;
+
+  # Optional: Enables thumbnail generation for images and videos
+  services.tumbler.enable = true;
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

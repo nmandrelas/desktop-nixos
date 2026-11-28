@@ -2,7 +2,7 @@
   programs.steam = {
     enable = true;
     dedicatedServer.openFirewall = true;
-    gamescopeSession.enable = true;
+    remotePlay.openFirewall = true;
     fontPackages = with pkgs; [
       corefonts
       noto-fonts
@@ -18,5 +18,4 @@
    };
   };
   programs.gamemode.enable = true;
-  programs.gamescope.enable = true;
 }
